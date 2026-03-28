@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TM AgriWater Consultancy and Training PLC</title>
 
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <style>
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    color: #333;
 }
 
 /* Header */
@@ -20,15 +25,6 @@ header {
     color: white;
     text-align: center;
     padding: 120px 20px;
-}
-
-header h1 {
-    font-size: 40px;
-    margin-bottom: 10px;
-}
-
-header p {
-    font-size: 18px;
 }
 
 /* Navigation */
@@ -42,7 +38,7 @@ nav {
 
 nav a {
     color: white;
-    padding: 15px 20px;
+    padding: 15px;
     text-decoration: none;
 }
 
@@ -50,7 +46,6 @@ nav a:hover {
     background: #083d3f;
 }
 
-/* Sections */
 section {
     padding: 60px 20px;
     max-width: 1100px;
@@ -59,18 +54,17 @@ section {
 
 h2 {
     text-align: center;
-    margin-bottom: 40px;
 }
 
-/* Services Grid */
-.services {
+/* Cards */
+.grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
 }
 
 .card {
-    background: #f9f9f9;
+    background: #f4f4f4;
     padding: 20px;
     border-radius: 10px;
     transition: 0.3s;
@@ -80,28 +74,9 @@ h2 {
     transform: translateY(-5px);
 }
 
-/* Projects */
-.projects {
-    background: #f4f4f4;
-}
-
-/* Contact */
-form input, form textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
-}
-
-button {
-    background: #0f4c5c;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #083d3f;
+/* Map */
+#map {
+    height: 400px;
 }
 
 /* Footer */
@@ -111,93 +86,114 @@ footer {
     background: #0f4c5c;
     color: white;
 }
-
-/* Responsive */
-@media(max-width: 600px){
-    header h1 {
-        font-size: 28px;
-    }
-}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>TM AgriWater Consultancy and Training PLC</h1>
-    <p>Smart Water Solutions for Sustainable Agriculture</p>
+<h1>TM AgriWater Consultancy and Training PLC</h1>
+<p>Smart Water Solutions for Sustainable Agriculture</p>
 </header>
 
 <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#map-section">Projects Map</a>
+<a href="#contact">Contact</a>
 </nav>
 
 <section id="about">
-    <h2>About Us</h2>
-    <p>
-        TM AgriWater Consultancy and Training PLC provides advanced solutions in irrigation,
-        water resource management, remote sensing, and climate-smart agriculture.
-        We integrate science, technology, and field expertise to improve water productivity
-        and agricultural sustainability.
-    </p>
+<h2>About Us</h2>
+<p>
+We provide consultancy, research, and training in irrigation, water resource management,
+remote sensing, and climate-smart agriculture. Our work focuses on improving water productivity,
+sustainability, and resilience.
+</p>
 </section>
 
 <section id="services">
-    <h2>Our Services</h2>
-
-    <div class="services">
-        <div class="card">
-            <h3>Irrigation Design</h3>
-            <p>Efficient irrigation planning and scheduling using modern tools.</p>
-        </div>
-
-        <div class="card">
-            <h3>Remote Sensing & GIS</h3>
-            <p>Spatial analysis, crop monitoring, and evapotranspiration mapping.</p>
-        </div>
-
-        <div class="card">
-            <h3>Hydrological Modeling</h3>
-            <p>Using SWAT, AquaCrop, and other models for water resource planning.</p>
-        </div>
-
-        <div class="card">
-            <h3>Training Programs</h3>
-            <p>Capacity building in water management and digital agriculture tools.</p>
-        </div>
-    </div>
-
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card">Irrigation Design & Scheduling</div>
+<div class="card">Remote Sensing & GIS Analysis</div>
+<div class="card">Hydrological Modeling (SWAT, AquaCrop)</div>
+<div class="card">Training & Capacity Building</div>
+</div>
 </section>
 
-<section id="projects" class="projects">
-    <h2>Projects</h2>
-    <p>
-        ✔ Crop Water Requirement Modeling (Omo-Gibe Basin)<br>
-        ✔ Irrigation Performance Assessment (Afar Region)<br>
-        ✔ Climate Impact Studies on Agriculture<br>
-    </p>
+<section id="dashboard">
+<h2>Water Productivity Dashboard</h2>
+<canvas id="chart"></canvas>
+</section>
+
+<section id="map-section">
+<h2>Project Locations</h2>
+<div id="map"></div>
+</section>
+
+<section>
+<h2>Publications & Projects</h2>
+<ul>
+<li>Crop Water Requirement Modeling – Omo-Gibe Basin</li>
+<li>Irrigation Scheduling – Afar Region</li>
+<li>ET Estimation using SEBAL & AquaCrop</li>
+</ul>
 </section>
 
 <section id="contact">
-    <h2>Contact Us</h2>
+<h2>Contact</h2>
 
-    <p>Email: jemsmoha@gmail.com</p>
-    <p>Phone: +251-979770222</p>
+<p>Email: jemsmoha@gmail.com</p>
+<p>Phone: +251-979770222</p>
 
-    <form>
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea rows="5" placeholder="Your Message" required></textarea>
-        <button>Send Message</button>
-    </form>
+<form action="https://formspree.io/f/YOUR-ID" method="POST">
+<input type="text" name="name" placeholder="Your Name" required><br><br>
+<input type="email" name="email" placeholder="Your Email" required><br><br>
+<textarea name="message" rows="5" placeholder="Your Message"></textarea><br><br>
+<button type="submit">Send Message</button>
+</form>
+
+<h3>Our Location</h3>
+<iframe 
+src="https://www.google.com/maps?q=Adama,Ethiopia&output=embed"
+width="100%" height="300">
+</iframe>
+
 </section>
 
 <footer>
-    <p>© 2026 TM AgriWater Consultancy and Training PLC</p>
+<p>© 2026 TM AgriWater Consultancy and Training PLC</p>
 </footer>
+
+<!-- Leaflet Script -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+// Map
+var map = L.map('map').setView([8.98, 38.79], 6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+L.marker([9.0, 40.0]).addTo(map)
+    .bindPopup("Afar Irrigation Project");
+
+L.marker([7.5, 37.0]).addTo(map)
+    .bindPopup("Omo-Gibe Basin Project");
+
+// Chart
+new Chart(document.getElementById("chart"), {
+    type: 'bar',
+    data: {
+        labels: ["Amibara", "Werer", "Omo-Gibe"],
+        datasets: [{
+            label: "Water Use Efficiency (kg/m³)",
+            data: [1.2, 1.5, 1.8]
+        }]
+    }
+});
+</script>
 
 </body>
 </html>
