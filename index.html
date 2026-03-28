@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TM AgriWater Consultancy and Training PLC</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 18px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    background: #0f4c5c;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    padding: 15px 20px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #083d3f;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Services Grid */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Projects */
+.projects {
+    background: #f4f4f4;
+}
+
+/* Contact */
+form input, form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #0f4c5c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #083d3f;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #0f4c5c;
+    color: white;
+}
+
+/* Responsive */
+@media(max-width: 600px){
+    header h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TM AgriWater Consultancy and Training PLC</h1>
+    <p>Smart Water Solutions for Sustainable Agriculture</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        TM AgriWater Consultancy and Training PLC provides advanced solutions in irrigation,
+        water resource management, remote sensing, and climate-smart agriculture.
+        We integrate science, technology, and field expertise to improve water productivity
+        and agricultural sustainability.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <h3>Irrigation Design</h3>
+            <p>Efficient irrigation planning and scheduling using modern tools.</p>
+        </div>
+
+        <div class="card">
+            <h3>Remote Sensing & GIS</h3>
+            <p>Spatial analysis, crop monitoring, and evapotranspiration mapping.</p>
+        </div>
+
+        <div class="card">
+            <h3>Hydrological Modeling</h3>
+            <p>Using SWAT, AquaCrop, and other models for water resource planning.</p>
+        </div>
+
+        <div class="card">
+            <h3>Training Programs</h3>
+            <p>Capacity building in water management and digital agriculture tools.</p>
+        </div>
+    </div>
+
+</section>
+
+<section id="projects" class="projects">
+    <h2>Projects</h2>
+    <p>
+        ✔ Crop Water Requirement Modeling (Omo-Gibe Basin)<br>
+        ✔ Irrigation Performance Assessment (Afar Region)<br>
+        ✔ Climate Impact Studies on Agriculture<br>
+    </p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+
+    <p>Email: jemsmoha@gmail.com</p>
+    <p>Phone: +251-979770222</p>
+
+    <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button>Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 TM AgriWater Consultancy and Training PLC</p>
+</footer>
+
+</body>
+</html>
